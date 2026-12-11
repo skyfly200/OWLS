@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>OWLS: Open Wireless Lighting Standard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0718; --bg2:#150b2a; --panel:#1a1033; --panel2:#221545;
+  --line:rgba(216,180,254,.18); --line2:rgba(232,121,249,.25);
+  --text:#f3efff; --muted:#c4b5e8; --faint:#9a8bc2;
+  --mag:#e879f9; --mag2:#d946ef; --vio:#a78bfa; --vio2:#7c3aed;
+  --cyan:#67e8f9; --amber:#fbbf24;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:var(--cyan)}
+button,[role="button"]{min-height:44px;min-width:44px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* NAV */
+nav{position:sticky;top:0;z-index:20;background:rgba(13,7,24,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:20px;color:#fff;text-decoration:none}
+.logo span{color:var(--mag)}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:10px 12px;border-radius:999px}
+.nav-links a:hover{background:var(--panel);color:#fff}
+@media(max-width:640px){.nav-links a{padding:8px 8px;font-size:13px}}
+/* HERO */
+.hero{position:relative;padding:56px 0 40px;background:radial-gradient(900px 500px at 15% -10%,rgba(124,58,237,.45),transparent 60%),radial-gradient(700px 400px at 95% 10%,rgba(217,70,239,.28),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg))}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:start}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+h1{font-size:clamp(56px,10vw,96px);line-height:.9;letter-spacing:-.03em;margin:0;font-weight:900}
+h1 em{font-style:normal;color:var(--mag);text-shadow:0 0 34px rgba(232,121,249,.55)}
+.pron{margin-top:14px;color:var(--muted);font-size:15px}
+.lede{font-size:clamp(19px,2.6vw,24px);line-height:1.45;color:#e9e2ff;margin:20px 0 0;max-width:34ch}
+.lede strong{color:#fff}
+.sub{color:var(--muted);margin-top:14px;max-width:48ch;font-size:16px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:48px}
+.btn-primary{background:linear-gradient(135deg,var(--mag2),var(--vio2));color:#fff;box-shadow:0 8px 30px rgba(217,70,239,.35)}
+.btn-ghost{background:transparent;color:#fff;border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--mag)}
+.status-pill{display:inline-flex;gap:8px;align-items:center;margin-top:22px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);flex:none}
+/* CANVAS CARD */
+.mesh-card{background:#08040f;border:1px solid var(--line2);border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mesh-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mesh-head p{margin:0;font-size:13px;color:var(--faint)}
+.mesh-head strong{color:#fff;font-size:14px;display:block}
+#mesh{width:100%;height:auto;aspect-ratio:640/340;display:block;background:radial-gradient(600px 300px at 50% 0%,#1e0f3d,#08040f)}
+.mesh-controls{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.chip{appearance:none;border:1px solid var(--line2);background:var(--panel);color:#fff;padding:10px 16px;border-radius:999px;font:600 14px "DM Sans",sans-serif;cursor:pointer;min-height:44px}
+.chip:hover{border-color:var(--mag);background:var(--panel2)}
+.chip[aria-pressed="true"]{background:var(--vio2);border-color:var(--vio)}
+.mesh-note{font-size:12.5px;color:var(--faint);padding:0 16px 14px;margin:0}
+/* SECTIONS */
+section{padding:56px 0}
+section.alt{background:linear-gradient(180deg,rgba(124,58,237,.07),transparent)}
+h2{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:900}
+h2 .hl{color:var(--mag)}
+.sec-intro{color:var(--muted);font-size:17px;max-width:62ch;margin:0 0 28px}
+h3{font-size:18px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px}
+/* How it works steps */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.flow{grid-template-columns:1fr}}
+.step{background:#0a0514;border:1px solid var(--line);border-radius:18px;padding:20px}
+.step-num{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;color:var(--mag);opacity:.9}
+.step p{color:var(--muted);font-size:14.5px;margin:0}
+.step h3{font-size:16px;margin:8px 0 6px}
+/* Pills */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-size:13.5px;font-weight:600;background:var(--panel2);border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:#e9e2ff}
+/* Event */
+.event{background:radial-gradient(800px 400px at 80% 0%,rgba(217,70,239,.22),transparent 60%),var(--panel);border:1px solid var(--line2);border-radius:28px;padding:clamp(24px,4vw,40px)}
+.event p{color:#ddd0ff;font-size:16.5px;max-width:60ch}
+.event p:last-child{margin-bottom:0}
+.crowd-viz{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:22px}
+.crowd-viz i{aspect-ratio:1;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:block}
+.crowd-viz i.on1{background:var(--mag);box-shadow:0 0 14px var(--mag);border-color:transparent}
+.crowd-viz i.on2{background:var(--vio);box-shadow:0 0 12px var(--vio);border-color:transparent}
+.crowd-viz i.on3{background:var(--cyan);box-shadow:0 0 12px var(--cyan);border-color:transparent}
+/* Footer */
+footer{border-top:1px solid var(--line);padding:40px 0 52px;background:#08040f}
+footer p{color:var(--faint);font-size:14.5px;max-width:70ch}
+footer strong{color:#fff}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#top">OWL<span>S</span></a>
+  <div class="nav-links">
+    <a href="#idea">The idea</a><a href="#how">How it works</a><a href="#event">The vision</a><a href="#status">Status</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1>OWL<em>S</em></h1>
+      <div class="pron">Pronounced “owls”, like the birds. The Open Wireless Lighting Standard.</div>
+      <p class="lede">One open standard for <strong>lights that know where they are in a crowd</strong>, and move together.</p>
+      <p class="sub">Small, battery-powered lights that coordinate wirelessly, so a wave can roll through an audience or a sculpture can answer the room. No central lighting desk, no proprietary app.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#how">See how it works ↓</a>
+        <a class="btn btn-ghost" href="#event">The vision</a>
+      </div>
+      <div class="status-pill"><span class="dot"></span> Early days: spec in active development</div>
+    </div>
+
+    <div>
+      <div class="mesh-card">
+        <div class="mesh-head">
+          <div><strong>Live mesh: simulation</strong><p>Nodes pass a pulse hand to hand.</p></div>
+          <span class="mono" style="font-size:12px;color:var(--cyan)" id="meshReadout">nodes idle</span>
+        </div>
+        <canvas id="mesh" width="640" height="340" aria-label="Animated diagram of a wireless mesh of light nodes passing a glowing pulse between them"></canvas>
+        <div class="mesh-controls">
+          <button class="chip" id="btnPulse" type="button">✦ Send a pulse</button>
+          <button class="chip" id="btnWave" type="button">Send a wave</button>
+          <button class="chip" id="btnToggle" type="button" aria-pressed="false">Pause motion</button>
+        </div>
+        <p class="mesh-note">An illustration of the idea, not a live network.</p>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+<!-- IDEA -->
+<section id="idea"><div class="wrap">
+  <h2>The idea, <span class="hl">simply</span></h2>
+  <p class="sec-intro">Today’s lighting is either wired to one desk, or each light sits alone in its own app. OWLS is a shared language for many independent lights at once: effects are described as patterns moving through space (a ripple, a gradient, a chase), and every light renders its own small part, in sync.</p>
+  <p class="sec-intro" style="margin:0">Add more lights, move them around, lose a few to dead batteries, and the field keeps working. Anyone can build a node, and any software can conduct it.</p>
+</div></section>
+
+<!-- HOW -->
+<section class="alt" id="how"><div class="wrap">
+  <h2>How it <span class="hl">works</span></h2>
+  <p class="sec-intro">Four ideas carry the whole standard. Everything else is an implementation choice, still being worked out.</p>
+  <div class="flow">
+    <div class="step"><div class="step-num">01</div><h3>Discover</h3><p>Nodes find each other. No single controller is required.</p></div>
+    <div class="step"><div class="step-num">02</div><h3>Locate</h3><p>Each node knows roughly where it sits among its neighbours.</p></div>
+    <div class="step"><div class="step-num">03</div><h3>Sync</h3><p>The mesh shares one clock, so effects fire everywhere at once.</p></div>
+    <div class="step"><div class="step-num">04</div><h3>Render</h3><p>Each node works out its part of the pattern and drives its own LEDs.</p></div>
+  </div>
+  <p style="color:var(--muted);font-size:16px;margin-top:26px;max-width:62ch">OWLS sits <em>above</em> the radio, not tied to one. The same effects can travel over whatever channel fits the project:</p>
+  <div class="pills"><span class="pill">Bluetooth mesh</span><span class="pill">Wi-Fi</span><span class="pill">Thread</span><span class="pill">Zigbee</span><span class="pill">LoRa</span><span class="pill">USB / wired</span></div>
+</div></section>
+
+<!-- EVENT -->
+<section id="event"><div class="wrap">
+  <div class="event">
+    <h2 style="font-size:clamp(26px,4vw,36px)">The vision: <span class="hl">a crowd that is the light show</span></h2>
+    <p>Hand a small light to everyone who walks into a show, and the audience becomes the lighting rig. A pulse leaves the stage and rolls through the room, hand to hand, in time with the music.</p>
+    <p>That’s where this is headed. Getting there starts with a simple embeddable board artists can put in a costume, a sculpture, or a crowd member’s hand. Details stay open while the core is proven.</p>
+    <div class="crowd-viz" id="crowdViz" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<!-- STATUS -->
+<section class="alt" id="status"><div class="wrap">
+  <h2>Where it <span class="hl">stands</span></h2>
+  <p class="sec-intro">Honestly: the concept and architecture are defined, and a first small-scale implementation is in bring-up. A multi-node demo comes next, then the artist board. Nothing here is final. That’s the point of publishing early.</p>
+  <p class="sec-intro" style="margin:0">OWLS is an open standard from <strong style="color:#fff">Hyphi</strong>, licensed <strong style="color:#fff">MIT</strong>: implement it, build on it, ship it. Its sister standard, <strong style="color:#fff">PhysNFT</strong>, gives physical objects a verifiable on-chain identity, and has its own site.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>OWLS: Open Wireless Lighting Standard.</strong> An open standard by Hyphi for decentralized, spatial, wireless lighting, in active development. Pronounced “owls.”</p>
+</div></footer>
+
+<script>
+(function(){
+  var canvas=document.getElementById('mesh'),ctx=canvas.getContext('2d');
+  var readout=document.getElementById('meshReadout');
+  var W=640,H=340,nodes=[],pulses=[],running=true,frame=0;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  for(var i=0;i<42;i++){nodes.push({x:30+rnd()*(W-60),y:26+rnd()*(H-52),r:3+rnd()*3,phase:rnd()*Math.PI*2,glow:0});}
+  var links=[];
+  nodes.forEach(function(n,i){var d=nodes.map(function(m,j){return{j:j,d:Math.hypot(m.x-n.x,m.y-n.y)};}).filter(function(o){return o.j!==i;}).sort(function(a,b){return a.d-b.d;}).slice(0,3);d.forEach(function(o){if(i<o.j)links.push([i,o.j]);});});
+  function firePulse(x,y,big){
+    pulses.push({x:x,y:y,r:0,max:big?520:300,speed:big?3.4:2.6});
+    readout.textContent='pulse travelling…';
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.lineWidth=1;
+    links.forEach(function(l){var a=nodes[l[0]],b=nodes[l[1]];var g=Math.max(a.glow,b.glow);ctx.strokeStyle=g>0.15?'rgba(232,121,249,'+(0.12+g*0.5)+')':'rgba(167,139,250,0.10)';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();});
+    pulses=pulses.filter(function(p){return p.r<p.max;});
+    pulses.forEach(function(p){p.r+=p.speed;ctx.strokeStyle='rgba(103,232,249,'+Math.max(0,0.5*(1-p.r/p.max))+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.stroke();
+      nodes.forEach(function(n){var d=Math.hypot(n.x-p.x,n.y-p.y);if(Math.abs(d-p.r)<16)n.glow=1;});});
+    nodes.forEach(function(n){
+      n.glow*=0.94;
+      var idle=0.25+0.15*Math.sin(frame*0.03+n.phase);
+      var a=Math.min(1,idle+n.glow);
+      var col=n.glow>0.4?'232,121,249':'167,139,250';
+      if(n.glow>0.05){ctx.fillStyle='rgba('+col+','+(n.glow*0.35)+')';ctx.beginPath();ctx.arc(n.x,n.y,n.r+10*n.glow+4,0,Math.PI*2);ctx.fill();}
+      ctx.fillStyle='rgba('+col+','+a+')';ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fill();
+    });
+    if(pulses.length===0&&frame%200===0&&running){var n=nodes[Math.floor(Math.random()*nodes.length)];firePulse(n.x,n.y,false);}
+    if(pulses.length===0)readout.textContent=nodes.length+' nodes · mesh idle';
+    frame++;
+    if(running)requestAnimationFrame(draw);
+  }
+  var btnToggle=document.getElementById('btnToggle');
+  function setRunning(v){running=v;btnToggle.textContent=v?'Pause motion':'Resume motion';btnToggle.setAttribute('aria-pressed',String(!v));if(v)requestAnimationFrame(draw);else draw();}
+  if(reduced){running=false;btnToggle.textContent='Resume motion';btnToggle.setAttribute('aria-pressed','true');draw();}
+  else{requestAnimationFrame(draw);}
+  btnToggle.addEventListener('click',function(){setRunning(!running);});
+  document.getElementById('btnPulse').addEventListener('click',function(){var n=nodes[Math.floor(Math.random()*nodes.length)];firePulse(n.x,n.y,false);if(!running)draw();});
+  document.getElementById('btnWave').addEventListener('click',function(){firePulse(-20,H/2,true);if(!running)draw();});
+  canvas.addEventListener('click',function(e){var r=canvas.getBoundingClientRect();firePulse((e.clientX-r.left)*(W/r.width),(e.clientY-r.top)*(H/r.height),false);if(!running)draw();});
+  var viz=document.getElementById('crowdViz');var html='';
+  for(var k=0;k<40;k++){var c=['','on1','on2','on3'][Math.floor(Math.random()*4)];html+='<i class="'+c+'"></i>';}
+  viz.innerHTML=html;
+  if(!reduced){setInterval(function(){var dots=viz.children;for(var k=0;k<6;k++){var d=dots[Math.floor(Math.random()*dots.length)];d.className=['','on1','on2','on3'][Math.floor(Math.random()*4)];}},700);}
+})();
+</script>
+</body>
+</html>
