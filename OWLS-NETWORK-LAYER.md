@@ -2,12 +2,12 @@
 **Version:** 0.1.3-alpha  
 **Status:** Draft / Technical Specification (Platform Agnostic)
 
-This document defines the communication framework for Project OWLS. The network is designed as a modular, peer-to-peer system that facilitates spatial discovery, real-time telemetry, and synchronized display coordination across diverse hardware platforms.
+This document defines the communication framework for Project OWLS. The network is peer to peer. Nodes find each other, pass on the light patterns and report how the mesh is doing.
 
 ---
 
 ## 1. The Core Mesh
-The OWLS Network is a single, unified mesh responsible for three primary services. It is designed to run on ubiquitous wireless protocols (primarily BLE), ensuring that any modern radio-enabled device can participate.
+The OWLS Network is a single, unified mesh responsible for three primary services. It is designed for radios that most devices already have, mainly BLE, so that many kinds of device can join.
 
 ### A. Localization (Spatial Discovery)
 * **Mechanism:** Periodic "Heartbeats" emitted by all nodes.
@@ -17,7 +17,7 @@ The OWLS Network is a single, unified mesh responsible for three primary service
 ### B. Display Messaging (Visual Coordination)
 * **Mechanism:** Vectorized command propagation.
 * **Data:** Packets containing spatial instructions (e.g., "All nodes at Hop-Distance 5, Fade to Gold").
-* **Function:** Triggers visual responses across the crowd. These messages are designed to be extremely "lean" to minimize airtime and latency.
+* **Function:** Triggers visual responses across the crowd. These messages are kept short, to save airtime and arrive quickly.
 
 ### C. Telemetry (State Reporting)
 * **Mechanism:** Upstream gossip/propagation.
@@ -29,7 +29,7 @@ The OWLS Network is a single, unified mesh responsible for three primary service
 ---
 
 ## 2. The Backhaul (Performance Extension)
-While the Core Mesh is the essential "plumbing," the **Backhaul** is an optional architectural addition used to increase throughput and decrease latency in massive installations.
+The **Backhaul** is optional. It adds a faster link for very large installations.
 
 * **Modular Integration:** If a device supports a higher-bandwidth protocol (e.g., **ESP-NOW, Wi-Fi, Thread, or LoRa**), it can use that protocol to "tunnel" Core Mesh packets more efficiently.
 * **Long-Distance Bridges:** Backhaul-enabled nodes can act as "super-nodes" that jump data across large physical gaps that the standard Discovery radio might not reach.
