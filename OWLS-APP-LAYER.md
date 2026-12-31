@@ -2,12 +2,12 @@
 **Version:** 0.1.2-alpha  
 **Status:** Concept / Refined for Relative Localization
 
-This document defines the logical architecture of Project OWLS. Unlike traditional systems that rely on absolute GPS or fixed $XYZ$ coordinates, OWLS uses **Relative Spatial Mapping** to treat the crowd as an elastic, self-aware manifold.
+This document defines the logical architecture of Project OWLS. OWLS doesn't use GPS or fixed $XYZ$ coordinates. Each node works out its place from its neighbors. We call this **Relative Spatial Mapping**.
 
 ---
 
 ## 1. The Vectorized Display (Relative Implementation)
-The crowd is a canvas, but the canvas is dynamic—it stretches, bends, and flows as people move.
+People move, so the shape of the display keeps changing.
 
 * **Relational Rendering:** Commands are defined by their behavior across the mesh "fabric" rather than fixed points in space.
     * *Example:* A "Wave" isn't defined by meters, but by **Link Distance**. A command might be: *"Propagate Blue light to all nodes within 10 hops of the trigger node."*
@@ -18,7 +18,7 @@ The crowd is a canvas, but the canvas is dynamic—it stretches, bends, and flow
 ---
 
 ## 2. Relative Localization (The "Neighbor" Model)
-Nodes do not need to know where they are in the world; they only need to know where they are in the **Swarm**.
+A node only needs to know where it is among the other nodes, the **Swarm**.
 
 * **Proximity Tables:** Every node maintains a "Neighborhood Table" consisting of its immediate peers and their signal strengths (RSSI). 
 * **Topological Positioning:** By comparing neighbor lists and signal weights, a node determines its "Centrality":
@@ -37,7 +37,7 @@ The Application Layer defines the "intent" of the message, allowing the Network 
 ---
 
 ## 4. Permissioned Authority (The Trust Mesh)
-In a relative system, authority is also distributed based on network "Mass."
+This section says who may send which commands.
 
 * **Proximity-Based Influence:** A fan node may be granted permission to trigger a "Local Ripple" (nodes within 3 hops), but only the Artist (Level 0) can send a "Global Pulse" that traverses the entire mesh.
 * **Consensus Validation:** Before a node repeats a "Relative Move" command from a peer, it checks with its neighborhood. If the majority of neighbors haven't seen the trigger, the node may treat it as an outlier to prevent accidental triggers or "griefing."

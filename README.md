@@ -1,32 +1,32 @@
 # 🦉 OWLS 🦉 - Open Wireless Lighting Standard
 
-**A decentralized, protocol-agnostic framework for spatial lighting coordination in high-density crowds.**
+**An open standard for lights that move together in a crowd, over any radio and with no central controller.**
 
 ---
 
 ## 🌟 The Vision
-Project OWLS is an open-source initiative to move beyond centralized proprietary control systems for synchronized crowd illumination hardware. Instead of a single master transmitter, we are building a **Decentralized Mesh**  — an organic, self-organizing network anyone can join or add onto. Where the crowd itself is the infrastructure and simultaniusly the medium for artistic expression.
+At big shows, the lights in the crowd usually belong to one company and follow one transmitter. OWLS is an open source project to do it another way. We're building a mesh, a network where every light passes messages to its neighbors. Anyone can join it. The crowd carries the signal, and the crowd is also what you look at.
 
 Our goals are
-- To foster the development and evolution of a new standard that allows thousands of individual nodes to react as a single, living organism.
-- Creating the technical pillars of this system; localization and messaging to initiate spatial lighting effects.
-- Documenting and provide refrence for new artists to adopt the standard. Including it in thier creations, expanding the networks reach.
+- Write a standard that lets thousands of lights act together.
+- Build the two parts it needs first: how a light finds its place, and how lights send each other messages.
+- Document it well enough that artists can put it in their own work.
 
 ---
 
 ## 🏗️ The Layered Architecture
 
-To achieve a truly universal standard, we are developing Project OWLS in two distinct, decoupled layers:
+OWLS has two layers. You can change one without changing the other:
 
 ### 1. The Bridged Mesh Layer (The Foundation)
-The "plumbing" of the system. This layer handles the heavy lifting of ad-hoc networking and peer-to-peer communication.
+This layer gets messages from one light to the next.
 * **Protocol Bridging:** Abstracting the transport layer so that nodes can communicate regardless of the underlying RF protocol (BLE, Wi-Fi, Sub-GHz, etc.).
 * **Relative Localization:** Developing models for nodes to determine their physical coordinates within a crowd (e.g., using RSSI, Time-of-Flight, or neighbor-density) without relying on GPS or external anchors.
-* **Telemetry:** Feedback on the density and speed of the mesh allowing a Condcutor to get feedback on how quickly or precicely they can they can coordinate the mesh display.
+* **Telemetry:** Reports back how many lights are out there and how fast messages move. The Conductor, the person running the show, can see how precise an effect can be.
 
 
 ### 2. The OWLS Application Layer
-The standardized "language" that runs atop the mesh. 
+This layer is the shared language the lights speak. 
 * **Spatial Addressing:** Sending commands to physical areas (e.g., "All nodes in the North-East quadrant") rather than specific device IDs.
 * **Coordination Patterns:** Defining how the mesh executes complex, multi-node behaviors like waves, pulses, and gradients.
 * **Permissioned Authority:** A weighted consensus model that balances individual agency with "Conductor" (Artist) overrides for synchronized show moments.
@@ -44,12 +44,10 @@ We are in the **Concept & Proof of Concept** phase. We are seeking input from en
 ---
 
 ## 🤝 Join the Swarm
-This is an invitation to innovate. We believe the future of live experiences belongs to the collective, not a proprietary black box.
+Want to help? Here's where to start.
 
 * **Contribute:** Check out [Issues](../../issues) and [Projects](../../projects) to help define the initial spec.
 * **Build:** Help us develop the first reference implementations for the Bridged Mesh Layer.
-
-*"The crowd is the canvas. Let’s build the brush."*
 
 ---
 
